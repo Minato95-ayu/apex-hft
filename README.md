@@ -44,7 +44,7 @@ flowchart TD
 
 ## 🔬 Live Benchmark Run
 
-`ash
+```bash
 aayu run examples/hft_trading_core.aayu
 ```
 
