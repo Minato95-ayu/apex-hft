@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ghrit-igl/apex-hft"><img src="https://img.shields.io/badge/Latency-Nanosecond-emerald?style=for-the-badge&logo=tradingview" alt="Latency"/></a>
-  <a href="https://github.com/Ghrit-igl/apex-hft"><img src="https://img.shields.io/badge/Compression-Frame--of--Reference-brightgreen?style=for-the-badge" alt="Compression"/></a>
-  <a href="https://github.com/Ghrit-igl/apex-hft"><img src="https://img.shields.io/badge/Conservation-100%25_Mathematical-blue?style=for-the-badge" alt="Value Conservation"/></a>
+  <a href="https://github.com/Minato95-ayu/apex-hft"><img src="https://img.shields.io/badge/Latency-Nanosecond-emerald?style=for-the-badge&logo=tradingview" alt="Latency"/></a>
+  <a href="https://github.com/Minato95-ayu/apex-hft"><img src="https://img.shields.io/badge/Compression-Frame--of--Reference-brightgreen?style=for-the-badge" alt="Compression"/></a>
+  <a href="https://github.com/Minato95-ayu/apex-hft"><img src="https://img.shields.io/badge/Conservation-100%25_Mathematical-blue?style=for-the-badge" alt="Value Conservation"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-purple?style=for-the-badge" alt="License"/></a>
 </p>
 
@@ -25,7 +25,7 @@
 
 ## 🏛️ System Architecture
 
-`mermaid
+```mermaid
 flowchart TD
     TICK["Raw Market Ticker Stream"] --> CAS["Content-Addressable Symbol Pool (Zero Alloc)"]
     CAS --> FOR["Frame-of-Reference (FoR) Delta Compressor"]
@@ -38,7 +38,7 @@ flowchart TD
 
     ATOMIC --> MERKLE["Chained Merkle Commit (SHA-256 Audit Trail)"]
     ATOMIC --> FRAUD["Overdraft & Liquidity Conservation Guard"]
-`
+```
 
 ---
 
@@ -46,29 +46,29 @@ flowchart TD
 
 `ash
 aayu run examples/hft_trading_core.aayu
-`
+```
 
 Output:
-`
+```
 ==================================================
    AAYU PROJECT 4: HFT IN-MEMORY TRADING & FRAUD  
 ==================================================
-[1] High-Frequency Ledger Baseline: ,005,000
+[1] High-Frequency Ledger Baseline: $1,005,000
 [2] CAS Interning: 'AAYU/USDT' (ID: 0), 'BTC/USDT' (ID: 1) -> Deduplicated!
-[3] Columnar FoR Compression: Price Base ,248 -> Lossless Delta Restoration
+[3] Columnar FoR Compression: Price Base $104,248 -> Lossless Delta Restoration
 [4] Atomic Settlement:
-    Trade 1 (Alice -> MM ,000): SETTLED_OK
-    Trade 2 (MM -> Bob ,000): SETTLED_OK
+    Trade 1 (Alice -> MM $50,000): SETTLED_OK
+    Trade 2 (MM -> Bob $25,000): SETTLED_OK
     Chained Merkle Root: c8eab8ada36557fd6733c133b39622f5f6248f259ccc9c777b43282e8bb64b43
 [5] Fraud Guard:
     [ALERT] Overdraft Fraud Prevented! (INSUFFICIENT_FUNDS)
-    Total Liquidity Conserved: 100% MATHEMATICAL GUARANTEE (,005,000)
+    Total Liquidity Conserved: 100% MATHEMATICAL GUARANTEE ($1,005,000)
 ==================================================
    PROJECT 4: HFT TRADING CORE EXECUTION SUCCESS! 
 ==================================================
-`
+```
 
 ---
 
 ## 📄 License
-MIT License (c) 2026 Ayush Kaushik ([@Ghrit-igl](https://github.com/Ghrit-igl)).
+MIT License (c) 2026 Ayush Kaushik ([@Minato95-ayu](https://github.com/Minato95-ayu)).
